@@ -87,11 +87,16 @@ public class UserController {
         return responseBuilder.buildSuccessResponse(SaayamStatusCode.SUCCESS, new Object[]{userId}, response);
     }
 
+    @GetMapping("/getStep")
+    public SaayamResponse<WizardStatusResponse> getStep(@RequestParam String userId) {
+        return getWizardStatus(userId);
+    }
+
     @GetMapping("/addressStatus/{userId}")
     public SaayamResponse<AddressStatusResponse> getAddressStatus(@PathVariable String userId) {
     	AddressStatusResponse response = userService.getAddressStatus(userId);
         return responseBuilder.buildSuccessResponse(SaayamStatusCode.SUCCESS, new Object[]{userId}, response);
-    } 
+    }
 
     @GetMapping("/login/{email}")
     public SaayamResponse<UserProfileResponse> getUserProfileAfterLogin(@PathVariable String email) {
